@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "695736559284",
+    "project_id": "adronique-99bee",
+    "storage_bucket": "adronique-99bee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:695736559284:android:c432e7e3166a7834d899e1",
+        "android_client_info": {
+          "package_name": "com.example.my_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "695736559284-4boohaud6r5g5b7d46ls9hesnvvi5nsj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.my_app",
+            "certificate_hash": "b0b8ebcd1eae93345ea838f788a4b2e892e13521"
+          }
+        },
+        {
+          "client_id": "695736559284-tths4q0kk08de4oivqip57rbqcnjl8h7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPXOtaB-NOJWk97Y7KwxuHdfmwx9vE5Wc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "695736559284-tths4q0kk08de4oivqip57rbqcnjl8h7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "695736559284-e1qr4jfl1avoc2cl4m2n6njhb2rshvq9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.myApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

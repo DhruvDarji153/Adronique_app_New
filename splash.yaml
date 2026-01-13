@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#FFFFFF" #white
+  color_dark: "#000000" #Black
+  image: assets/logo/cropped_circle_image.png
+  image_dark: assets/logo/cropped_circle_image.png
+
+  android_12:
+    color: "#FFFFFF" #white
+    color_dark: "#000000" #Black
+    image: assets/logo/cropped_circle_image.png
+    image_dark: assets/logo/cropped_circle_image.png
+
+  web: false
