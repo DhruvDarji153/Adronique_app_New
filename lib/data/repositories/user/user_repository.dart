@@ -1,14 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:my_app/data/repositories/authentication_repository.dart';
 import 'package:my_app/data/services/cloudinary_services.dart';
 import 'package:my_app/features/authentication/models/user_model.dart';
-import 'package:my_app/utils/constants/apis.dart';
 import 'package:my_app/utils/constants/keys.dart';
 import 'package:my_app/utils/exceptions/format_exceptions.dart';
 import '../../../utils/exceptions/firebase_auth_exceptions.dart';

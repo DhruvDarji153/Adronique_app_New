@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:my_app/features/shop/models/brand_model.dart';
 import '../../../utils/constants/enums.dart';
-import '../../../utils/constants/images.dart';
 import '../../../utils/constants/sizes.dart';
 import '../custom_shapes/rounded_container.dart';
 import '../images/rounded_image.dart';
@@ -12,10 +12,14 @@ class UBrandCard extends StatelessWidget {
     super.key,
     this.showBorder = true,
     this.onTap,
+    required this.brand
   });
 
   final bool showBorder;
   final VoidCallback ? onTap;
+
+  final BrandModel brand;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -30,7 +34,8 @@ class UBrandCard extends StatelessWidget {
           children: [
             Flexible(
               child: URoundedImage(
-                  imageUrl: UImages.adronique,
+                  imageUrl: brand.image,
+                isNetworkImage: true,
                 backgroundColor: Colors.transparent,
               ),
             ),
@@ -43,8 +48,8 @@ class UBrandCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   /// Brand name and verify tag
-                  UBrandTitleWithVerifyIcon(title: 'Adronique', brandTextSize: TextSizes.small),
-                  Text('175 Products', style: Theme.of(context).textTheme.labelSmall, overflow: TextOverflow.ellipsis),
+                  UBrandTitleWithVerifyIcon(title: brand.name, brandTextSize: TextSizes.small),
+                  Text('${brand.productsCount} Products', style: Theme.of(context).textTheme.labelSmall, overflow: TextOverflow.ellipsis),
                 ],
               ),
             ),

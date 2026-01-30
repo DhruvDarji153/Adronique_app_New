@@ -30,18 +30,23 @@ class AuthenticationRepository extends GetxController {
 
     screenRedirect();
 
-    // Get.put(BrandRepository()).uploadBrands(UDummyData.brands);
   }
 
-  void screenRedirect(){
+  Future<void> screenRedirect() async{
 
     final user = _auth.currentUser;
     if(user != null){
+
       // check if user is verified
       if(user.emailVerified){
+
         // if verify so redirect navigation
         Get.offAll(() => NavigationMenu());
+
+        // Initialize user specific box for refrence wishlist
+        await GetStorage.init(user.uid);
       } else{
+
         // if not verify  go to verify email screen
         Get.offAll(() => VerifyEmailScreen(email: user.email));
       }

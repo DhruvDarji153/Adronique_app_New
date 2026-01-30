@@ -4,15 +4,17 @@ import 'package:get/get.dart';
 import 'package:my_app/common/style/padding.dart';
 import 'package:my_app/common/widgets/appbar/appbar.dart';
 import 'package:my_app/common/widgets/custom_shapes/rounded_container.dart';
-import 'package:my_app/common/widgets/screen/success_screen.dart';
+import 'package:my_app/features/shop/controllers/cart/cart_controller.dart';
+import 'package:my_app/features/shop/controllers/order/order_controller.dart';
 import 'package:my_app/features/shop/screens/cart/widgets/cart_items.dart';
 import 'package:my_app/features/shop/screens/checkout/widgets/billing_address_section.dart';
 import 'package:my_app/features/shop/screens/checkout/widgets/billing_amount_section.dart';
 import 'package:my_app/features/shop/screens/checkout/widgets/billing_payment_section.dart';
-import 'package:my_app/navigation_menu.dart';
-import 'package:my_app/utils/constants/images.dart';
 import 'package:my_app/utils/constants/sizes.dart';
+import 'package:my_app/utils/constants/texts.dart';
 import 'package:my_app/utils/helpers/helper_functions.dart';
+import 'package:my_app/utils/helpers/pricing_calculator.dart';
+import 'package:my_app/utils/popups/snackbar_helpers.dart';
 
 import '../../../../common/widgets/button/elevated_button.dart';
 import '../../../../common/widgets/textfields/promo_code.dart';
@@ -22,7 +24,11 @@ class CheckoutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    double subTotal = cartController.totalCartPrice.value;
+    double totalPrice = UPricingCalculator.calculateTotalPrice(subTotal, 'USA');
     final dark = UHelperFunctions.isDarkMode(context);
+    final orderController = Get.put(OrderController());
     return Scaffold(
       /// appbar heading
       appBar: UAppBar(
@@ -75,15 +81,13 @@ class CheckoutScreen extends StatelessWidget {
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(USizes.defaultSpace),
         child: UElevatedButton(
-          onPressed: () => Get.to(
-            () => SuccessScreen(
-              title: 'Payment Success!',
-              subTitle: 'Your item will be shipped Soon.',
-              image: UImages.successfulPaymentIcon,
-              onTap: () => Get.offAll(() => NavigationMenu()),
-            ),
-          ),
-          child: Text('Checkout \$385'),
+          onPressed: subTotal > 0
+              ? () => orderController.processOrder(totalPrice)
+              : () => USnackBarHelpers.errorSnackBar(
+                  title: 'Empty Cart',
+                  message: 'Add items in cart',
+                ),
+          child: Text('Checkout ${UTexts.currency}$totalPrice'),
         ),
       ),
     );

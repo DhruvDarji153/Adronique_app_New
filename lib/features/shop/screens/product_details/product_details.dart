@@ -6,15 +6,18 @@ import 'package:my_app/features/shop/screens/product_details/widgets/bottom_add_
 import 'package:my_app/features/shop/screens/product_details/widgets/product_attributes.dart';
 import 'package:my_app/features/shop/screens/product_details/widgets/product_meta_data.dart';
 import 'package:my_app/features/shop/screens/product_details/widgets/product_thumbnail_and_slider.dart';
+import 'package:my_app/utils/constants/enums.dart';
 import 'package:my_app/utils/constants/sizes.dart';
 import 'package:my_app/utils/helpers/helper_functions.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../../common/style/padding.dart';
+import '../../models/product_model.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
-  const ProductDetailsScreen({super.key});
+  const ProductDetailsScreen({super.key, required this.product});
 
+  final ProductModel product;
   @override
   Widget build(BuildContext context) {
     final dark = UHelperFunctions.isDarkMode(context);
@@ -24,7 +27,7 @@ class ProductDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             /// Product image with slider
-            UProductThumbnailAndSlider(),
+            UProductThumbnailAndSlider(product: product),
 
             /// Product details
            Padding(
@@ -32,12 +35,15 @@ class ProductDetailsScreen extends StatelessWidget {
              child: Column(
                children: [
                  /// Price, Title, Stock and Brand
-                 UProductMetaData(),
+                 UProductMetaData(product: product),
                  SizedBox(height: USizes.spaceBtwItems),
 
                  /// Attribute
-                 UProductAttributes(),
-                 SizedBox(height: USizes.spaceBtwSections),
+                 if(product.productType == ProductType.variable.toString())...[
+                   UProductAttributes(product: product),
+                   SizedBox(height: USizes.spaceBtwSections),
+                 ],
+
 
                  /// Checkout Button
                  UElevatedButton(onPressed: (){}, child: Text('Checkout')),
@@ -47,7 +53,8 @@ class ProductDetailsScreen extends StatelessWidget {
                  USectionHeading(title: 'Description',showActionButton: false),
                  SizedBox(height: USizes.spaceBtwItems),
 
-                 ReadMoreText('This bracelet is crafted with gold plating and features anti-tarnish properties for durability,The bracelet has a 4mm width and is designed to be stacked with other bangles for versatile styling.',
+                 ReadMoreText(
+                   product.description ?? '',
                    trimLines: 2,
                    trimMode: TrimMode.Line,
                    trimCollapsedText: ' Read More',
@@ -64,7 +71,7 @@ class ProductDetailsScreen extends StatelessWidget {
       ),
 
       /// Bottom Navigation
-      bottomNavigationBar: UBottomAddToCart(),
+      bottomNavigationBar: UBottomAddToCart(product: product),
     );
   }
 }

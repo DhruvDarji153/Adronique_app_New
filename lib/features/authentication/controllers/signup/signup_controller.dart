@@ -78,7 +78,6 @@ class SignUpController extends GetxController{
     }catch(e){
       // Stop Loading
       UFullScreenLoader.stopLoading();
-
       USnackBarHelpers.errorSnackBar(title: 'Error', message: e.toString());
     }
   }

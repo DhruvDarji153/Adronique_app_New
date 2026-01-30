@@ -19,6 +19,7 @@ dependencies:
   lottie: ^3.3.2
   smooth_page_indicator: ^1.2.1
 
+
   # Utilities
   flutter_native_splash: ^2.4.7
   iconsax: ^0.0.8
@@ -62,10 +63,12 @@ flutter:
     - assets/images/mail_illustration.png
     - assets/images/account_created.png
     - assets/icons/categories/
+    - assets/icons/payment_methods/
     - assets/banners/
     - assets/products/
     - assets/brands/
     - assets/icons/payment_methods/
+    - assets/products/p/
 
   #---------[FONTS]------------
   fonts:

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:my_app/features/shop/screens/home/home.dart';
 import 'package:my_app/navigation_menu.dart';
 import 'package:my_app/routes/routes.dart';
+import '../Admin/admin_routes.dart';
 import '../features/authentication/screens/forget_password/forget_password.dart';
 import '../features/authentication/screens/login/login.dart';
 import '../features/authentication/screens/onboarding/onboarding.dart';
@@ -15,6 +15,7 @@ import '../features/shop/screens/checkout/checkout.dart';
 import '../features/shop/screens/order/order.dart';
 import '../features/shop/screens/store/store.dart';
 import '../features/shop/screens/wishlist/wishlist.dart';
+import '../vendor/vendor_routes.dart';
 
 class UAppRoutes{
 
@@ -33,5 +34,8 @@ class UAppRoutes{
     GetPage(name: URoutes.signIn, page: () => const LoginScreen(),),
     GetPage(name: URoutes.forgetPassword, page: () => const ForgetPassword(),),
     GetPage(name: URoutes.onBoarding, page: () => const OnboardingScreen(),),
+
+    ...AdminRoutes.routes,
+    ...VendorRoutes.routes,
   ];
 }

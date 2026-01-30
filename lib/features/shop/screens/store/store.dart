@@ -1,9 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:my_app/common/widgets/shimmer/brands_shimmer.dart';
 import 'package:my_app/common/widgets/texts/section_heading.dart';
+import 'package:my_app/features/shop/controllers/brand/brand_controller.dart';
 import 'package:my_app/features/shop/controllers/category/category_controller.dart';
+import 'package:my_app/features/shop/models/brand_model.dart';
 import 'package:my_app/features/shop/screens/brands/all_brands.dart';
+import 'package:my_app/features/shop/screens/brands/brand_products.dart';
 import 'package:my_app/features/shop/screens/store/widgets/category_tab.dart';
 import 'package:my_app/features/shop/screens/store/widgets/store_primary_header.dart';
 import 'package:my_app/utils/constants/sizes.dart';
@@ -16,6 +20,8 @@ class StoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = CategoryController.instance;
+    final brandController = Get.put(BrandController());
+
     return DefaultTabController(
       length: controller.featuredCategories.length,
       child: Scaffold(
@@ -45,13 +51,35 @@ class StoreScreen extends StatelessWidget {
                             /// Brand Card
                             SizedBox(
                               height: USizes.brandCardHeight,
-                              child: ListView.separated(
-                                separatorBuilder: (context, index) => SizedBox(width: USizes.spaceBtwItems),
-                                shrinkWrap: true,
-                                itemCount: 10,
-                                scrollDirection: Axis.horizontal,
-                                itemBuilder: (context, index) => SizedBox(
-                                    width: USizes.brandCardWidth, child: UBrandCard()),
+                              child: Obx(
+                                  (){
+
+                                    /// Loading state
+                                    if(brandController.isLoading.value){
+                                      return UBrandsShimmer();
+                                    }
+
+                                    /// Empty state
+                                    if(brandController.featuredBrands.isEmpty){
+                                      return Text('Brands Not Found!');
+                                    }
+
+                                    /// Data
+                                    return ListView.separated(
+                                        separatorBuilder: (context, index) => SizedBox(width: USizes.spaceBtwItems),
+                                        shrinkWrap: true,
+                                        itemCount: brandController.featuredBrands.length,
+                                        scrollDirection: Axis.horizontal,
+                                        itemBuilder: (context, index) {
+
+                                          BrandModel brand = brandController.featuredBrands[index];
+                                          return  SizedBox(width: USizes.brandCardWidth, child: UBrandCard(brand: brand, onTap: () => Get.to(() => BrandProductsScreen(
+                                              title: brand.name,
+                                              brand: brand,
+                                          )),));
+                                        }
+                                    );
+                                  }
                               ),
                             ),
                           ],
@@ -65,7 +93,7 @@ class StoreScreen extends StatelessWidget {
             ];
           },
           body: TabBarView(
-              children: controller.featuredCategories.map((category) => UCategoryTab()).toList()
+              children: controller.featuredCategories.map((category) => UCategoryTab(category: category)).toList()
           ),
         ),
       ),

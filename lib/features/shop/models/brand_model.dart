@@ -4,8 +4,8 @@ class BrandModel{
   String id;
   String name;
   String image;
-  bool ? isFeatured;
-  int ? productsCount;
+  bool? isFeatured;
+  int? productsCount;
 
   BrandModel({
     required this.id,
@@ -27,6 +27,18 @@ class BrandModel{
       'isFeatured': isFeatured,
       'productCount': productsCount
     };
+  }
+
+  factory BrandModel.fromJson(Map<String, dynamic> document){
+    final data = document;
+    if(data.isEmpty) return BrandModel.empty();
+    return BrandModel(
+        id: data['id'],
+        image: data['image'],
+        name: data['name'],
+        isFeatured: data['isFeatured'],
+        productsCount: data['productCount']
+    );
   }
 
   factory BrandModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document){

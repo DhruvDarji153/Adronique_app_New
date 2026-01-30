@@ -1,9 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:my_app/common/widgets/custom_shapes/rounded_container.dart';
+import 'package:my_app/common/widgets/loaders/animation_loader.dart';
+import 'package:my_app/features/shop/controllers/order/order_controller.dart';
+import 'package:my_app/features/shop/models/order_model.dart';
+import 'package:my_app/navigation_menu.dart';
 import 'package:my_app/utils/constants/colors.dart';
+import 'package:my_app/utils/constants/images.dart';
 import 'package:my_app/utils/constants/sizes.dart';
+import 'package:my_app/utils/helpers/cloud_helper_functions.dart';
 import 'package:my_app/utils/helpers/helper_functions.dart';
 
 class UOrdersListItems extends StatelessWidget {
@@ -12,96 +19,117 @@ class UOrdersListItems extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = UHelperFunctions.isDarkMode(context);
-    return ListView.separated(
-      separatorBuilder: (context, index) => SizedBox(height: USizes.spaceBtwItems),
-      itemCount: 10,
-      itemBuilder: (context, index) {
-      return URoundedContainer(
-        showBorder: true,
-        backgroundColor: dark ? UColors.dark : UColors.light,
-        padding: EdgeInsets.all(USizes.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            /// Row - 1
-            Row(
-              children: [
+    final controller = Get.put(OrderController());
+    return FutureBuilder(
+        future: controller.fetchUserOrders(),
+        builder: (context, snapshot) {
 
-                /// Ship Icon
-                Icon(Iconsax.ship),
-                SizedBox(width: USizes.spaceBtwItems / 2),
+          /// Handle Error, Loading and Empty State
+          final nothingFound = UAnimationLoader(text: 'No Order Yet!',
+              showActionButton: true,
+              actionText: "Let's Fill it",
+              animation: UImages.pencilAnimation,
+              onActionPressed: () => Get.offAll(() => NavigationMenu()),
+          );
+          final widget = UCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot,nothingFound: nothingFound);
+          if(widget != null) return widget;
 
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// Title
-                      Text('Processing', style: Theme.of(context).textTheme.bodyLarge!.apply(color: UColors.primary, fontWeightDelta: 1)),
 
-                      /// Book Date
-                      Text('01 Jan 2025', style: Theme.of(context).textTheme.titleMedium),
-                    ],
-                  ),
-                ),
-                IconButton(onPressed: (){}, icon: Icon(Iconsax.arrow_right_34,size: USizes.iconSm)),
-              ],
-            ),
-            SizedBox(height: USizes.spaceBtwItems),
+          List<OrderModel> orders = snapshot.data!;
 
-            /// Row - 2
-            Row(
-              children: [
-                Expanded(
-                  child: Row(
-                    children: [
+          return ListView.separated(
+            separatorBuilder: (context, index) => SizedBox(height: USizes.spaceBtwItems),
+            itemCount: orders.length,
+            itemBuilder: (context, index) {
+              OrderModel order = orders[index];
+              return URoundedContainer(
+                showBorder: true,
+                backgroundColor: dark ? UColors.dark : UColors.light,
+                padding: EdgeInsets.all(USizes.md),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    /// Row - 1
+                    Row(
+                      children: [
 
-                      /// Tag Icons
-                      Icon(Iconsax.tag),
-                      SizedBox(width: USizes.spaceBtwItems / 2),
+                        /// Ship Icon
+                        Icon(Iconsax.ship),
+                        SizedBox(width: USizes.spaceBtwItems / 2),
 
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              /// Title
+                              Text(order.orderStatusText, style: Theme.of(context).textTheme.bodyLarge!.apply(color: UColors.primary, fontWeightDelta: 1)),
 
-                            /// order and order number
-                            Text('Order', style: Theme.of(context).textTheme.labelMedium),
-                            Text('[ # 233443 ]', style: Theme.of(context).textTheme.titleMedium),
-                          ],
+                              /// Book Date
+                              Text(order.formattedOrderDate, style: Theme.of(context).textTheme.titleMedium),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
+                        IconButton(onPressed: (){}, icon: Icon(Iconsax.arrow_right_34,size: USizes.iconSm)),
+                      ],
+                    ),
+                    SizedBox(height: USizes.spaceBtwItems),
 
-                Expanded(
-                  child: Row(
-                    children: [
+                    /// Row - 2
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
 
-                      /// Calender Icon
-                      Icon(Iconsax.calendar),
-                      SizedBox(width: USizes.spaceBtwItems / 2),
+                              /// Tag Icons
+                              Icon(Iconsax.tag),
+                              SizedBox(width: USizes.spaceBtwItems / 2),
 
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
 
-                            /// Shipping date and deliverd date
-                            Text('Shipping Date', style: Theme.of(context).textTheme.labelMedium),
-                            Text('15 Jan 2025', style: Theme.of(context).textTheme.titleMedium),
-                          ],
+                                    /// order and order number
+                                    Text('Order', style: Theme.of(context).textTheme.labelMedium),
+                                    Text(order.id, style: Theme.of(context).textTheme.titleMedium),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
 
-              ],
-            ),
-          ],
-        ),
-      );
-    },);
+                        Expanded(
+                          child: Row(
+                            children: [
+
+                              /// Calender Icon
+                              Icon(Iconsax.calendar),
+                              SizedBox(width: USizes.spaceBtwItems / 2),
+
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+
+                                    /// Shipping date and deliverd date
+                                    Text('Shipping Date', style: Theme.of(context).textTheme.labelMedium),
+                                    Text(order.formattedDeliveryDate, style: Theme.of(context).textTheme.titleMedium),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },);
+        },
+    );
   }
 }

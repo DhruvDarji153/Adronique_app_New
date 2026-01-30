@@ -60,10 +60,147 @@ class UImages{
   static const String productImage3 = 'assets/products/Product3.webp';
   static const String productImage3a = 'assets/products/BE2D3425LC_rose_top.webp';
   static const String productImage3b = 'assets/products/BE2D3425LC_white_top.jpg';
-
   // 4
   static const String productImage4a = 'assets/products/Product4.webp';
   static const String productImage4b = 'assets/products/Product5.webp';
+  // 5
+  static const String productImage5 = 'assets/products/p/product_5.webp';
+  // 6
+  static const String productImage6 = 'assets/products/p/product_6.webp';
+  // 7
+  static const String productImage7 = 'assets/products/p/product_7.webp';
+  // 8
+  static const String productImage8 = 'assets/products/p/product_8.webp';
+  // 9
+  static const String productImage9 = 'assets/products/p/product_9.webp';
+  // 10
+  static const String productImage10 = 'assets/products/p/product_10.webp';
+  // 11
+  static const String productImage11 = 'assets/products/p/product_11.webp';
+  // 12
+  static const String productImage12 = 'assets/products/p/product_12.webp';
+  // 13
+  static const String productImage13 = 'assets/products/p/product_13.webp';
+  // 14
+  static const String productImage14 = 'assets/products/p/product_14.webp';
+  // 15
+  static const String productImage15 = 'assets/products/p/product_15.webp';
+  // 16
+  static const String productImage16a = 'assets/products/p/product_16_1.webp';
+
+  static const String productImage16b = 'assets/products/p/product_16_2.webp';
+  // 17
+  static const String productImage17 = 'assets/products/p/product_17.webp';
+  // 18
+  static const String productImage18 = 'assets/products/p/product_18.webp';
+  // 19
+  static const String productImage19a = 'assets/products/p/product_19_1.webp';
+  static const String productImage19b = 'assets/products/p/product_19_2.webp';
+  // 20
+  static const String productImage20 = 'assets/products/p/product_20.webp';
+  // 21
+  static const String productImage21 = 'assets/products/p/product_21.webp';
+  // 22
+  static const String productImage22 = 'assets/products/p/product_22.webp';
+  // 23
+  static const String productImage23 = 'assets/products/p/product_23.webp';
+  // 24
+  static const String productImage24 = 'assets/products/p/product_24.webp';
+  // 25
+  static const String productImage25 = 'assets/products/p/product_25.webp';
+  // 26
+  static const String productImage26 = 'assets/products/p/product_26.webp';
+  // 27
+  static const String productImage27 = 'assets/products/p/product_27.webp';
+  // 28
+  static const String productImage28 = 'assets/products/p/product_28.webp';
+  // 29
+  static const String productImage29 = 'assets/products/p/product_29.webp';
+  // 30
+  static const String productImage30 = 'assets/products/p/product_30.webp';
+  // 31
+  static const String productImage31 = 'assets/products/p/product_31.webp';
+  // 32
+  static const String productImage32 = 'assets/products/p/product_32.webp';
+  // 33
+  static const String productImage33a = 'assets/products/p/product_33_1.webp';
+  static const String productImage33b = 'assets/products/p/product_33_2.webp';
+  static const String productImage33c = 'assets/products/p/product_33_3.jpg';
+  // 34
+  static const String productImage34 = 'assets/products/p/product_34.webp';
+  // 35
+  static const String productImage35 = 'assets/products/p/product_35.webp';
+  // 36
+  static const String productImage36 = 'assets/products/p/product_36.webp';
+  // 37
+  static const String productImage37 = 'assets/products/p/product_37.webp';
+  // 38
+  static const String productImage38a = 'assets/products/p/product_38_1.webp';
+  static const String productImage38b = 'assets/products/p/product_38_2.jpg';
+  static const String productImage38c = 'assets/products/p/product_38_3.webp';
+  // 39
+  static const String productImage39 = 'assets/products/p/product_39.webp';
+  // 40
+  static const String productImage40 = 'assets/products/p/product_40.webp';
+  // 41
+  static const String productImage41 = 'assets/products/p/product_41.webp';
+  // 42
+  static const String productImage42 = 'assets/products/p/product_42.webp';
+  // 43
+  static const String productImage43 = 'assets/products/p/product_43.webp';
+  // 44
+  static const String productImage44 = 'assets/products/p/product_44.webp';
+  // 45
+  static const String productImage45a = 'assets/products/p/product_45_1.webp';
+  static const String productImage45b = 'assets/products/p/product_45_2.webp';
+  // 46
+  static const String productImage46 = 'assets/products/p/product_46.webp';
+  // 47
+  static const String productImage47 = 'assets/products/p/product_47.webp';
+  // 48
+  static const String productImage48 = 'assets/products/p/product_48.webp';
+  // 49
+  static const String productImage49a = 'assets/products/p/product_49_1.webp';
+  static const String productImage49b = 'assets/products/p/product_49_2.webp';
+  // 50
+  static const String productImage50 = 'assets/products/p/product_50.webp';
+  // 51
+  static const String productImage51 = 'assets/products/p/product_51.webp';
+  // 52
+  static const String productImage52 = 'assets/products/p/product_52.webp';
+  // 53
+  static const String productImage53 = 'assets/products/p/product_53.webp';
+  // 54
+  static const String productImage54 = 'assets/products/p/product_54.webp';
+  // 55
+  static const String productImage55 = 'assets/products/p/product_55.webp';
+  // 56
+  static const String productImage56 = 'assets/products/p/product_56.webp';
+  // 57
+  static const String productImage57 = 'assets/products/p/product_57.webp';
+  // 58
+  static const String productImage58 = 'assets/products/p/product_58.webp';
+  // 59
+  static const String productImage59 = 'assets/products/p/product_59.webp';
+  // 60
+  static const String productImage60 = 'assets/products/p/product_60.webp';
+  // 61
+  static const String productImage61 = 'assets/products/p/product_61.webp';
+  // 62
+  static const String productImage62 = 'assets/products/p/product_62.webp';
+  // 63
+  static const String productImage63 = 'assets/products/p/product_63.webp';
+  // 64
+  static const String productImage64 = 'assets/products/p/product_64.webp';
+  // 65
+  static const String productImage65 = 'assets/products/p/product_65.jpg';
+  // 66
+  static const String productImage66 = 'assets/products/p/product_66.webp';
+  // 67
+  static const String productImage67a = 'assets/products/p/product_67.webp';
+
+  // 68
+  static const String productImage68 = 'assets/products/p/product_68.webp';
 
 
   // Brands

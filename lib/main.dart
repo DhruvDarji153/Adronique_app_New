@@ -18,7 +18,9 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   /// Get Storage Initialize
-  await GetStorage.init();
+  await GetStorage.init('CartStorage');
+
+
   /// Firebase Initialization
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((value) {
     Get.put(AuthenticationRepository());

@@ -27,7 +27,7 @@ class BannerRepository extends GetxController{
 
       for(final banner in banners){
 
-       // convert assetPath to File
+        // convert assetPath to File
         File image = await UHelperFunctions.assetToFile(banner.imageUrl);
 
         // upload banner to cloudinary
@@ -36,7 +36,7 @@ class BannerRepository extends GetxController{
           banner.imageUrl = response.data['url'];
         }
 
-       await _db.collection(UKeys.bannerCollection).doc().set(banner.toJson());
+        await _db.collection(UKeys.bannerCollection).doc().set(banner.toJson());
 
         print('Banner Uploaded: ${banner.targetScreen}');
       }
